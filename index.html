@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Accessible Interactive Profile Card with ARIA Live</title>
+  <title>Accessible Interactive Profile Card with Speech</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main>
     <!-- ######################## Profile Card ######################## -->
@@ -28,7 +29,10 @@
           <p class="role">Frontend Developer</p>
           <p class="bio">Passionate about creating accessible and user-friendly web apps.</p>
 
-          <button id="contact-btn" aria-label="Contact Shaik Sumaiah">Contact Me</button>
+          <div class="button-group">
+            <button id="contact-btn" aria-label="Contact Shaik Sumaiah">Contact Me</button>
+            <button id="speak-btn" aria-label="Speak Profile Information">🔊 Speak</button>
+          </div>
 
           <!-- Screen reader instructions -->
           <p id="flip-instructions" class="sr-only">
@@ -45,7 +49,7 @@
         </div>
       </div>
 
-      <!-- ######################## ARIA Live Region for Flip Status ######################## -->
+      <!-- ######################## ARIA Live Region ######################## -->
       <div id="flip-status" class="sr-only" aria-live="polite"></div>
     </article>
   </main>
