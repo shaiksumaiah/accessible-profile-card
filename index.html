@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Interactive Profile Card with ARIA Live</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <!-- ######################## Profile Card ######################## -->
+    <article 
+      class="profile-card" 
+      tabindex="0" 
+      aria-labelledby="profile-name" 
+      aria-describedby="flip-instructions">
+      
+      <div class="card-inner">
+
+        <!-- ######################## Front Side ######################## -->
+        <div class="card-front">
+          <img 
+            src="https://www.shutterstock.com/shutterstock/photos/2205722403/display_1500/stock-photo-the-senior-southeast-asian-woman-with-hijab-standing-on-the-blue-background-2205722403.jpg" 
+            alt="Profile photo of Shaik Sumaiah" 
+            class="profile-img" />
+
+          <h1 id="profile-name">Shaik Sumaiah</h1>
+          <p class="role">Frontend Developer</p>
+          <p class="bio">Passionate about creating accessible and user-friendly web apps.</p>
+
+          <button id="contact-btn" aria-label="Contact Shaik Sumaiah">Contact Me</button>
+
+          <!-- Screen reader instructions -->
+          <p id="flip-instructions" class="sr-only">
+            Press Enter or Space to flip the card for more contact info.
+          </p>
+        </div>
+
+        <!-- ######################## Back Side ######################## -->
+        <div class="card-back">
+          <h2>Contact Info</h2>
+          <p>Email: shaiksumaiahaahil@gmail.com</p>
+          <p>Phone: +91 9398217975</p>
+          <button id="back-btn" aria-label="Go Back to Profile">Back</button>
+        </div>
+      </div>
+
+      <!-- ######################## ARIA Live Region for Flip Status ######################## -->
+      <div id="flip-status" class="sr-only" aria-live="polite"></div>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

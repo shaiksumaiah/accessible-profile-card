@@ -1,0 +1,116 @@
+/* ######################## Body and Layout ######################## */
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* ######################## Profile Card Container ######################## */
+.profile-card {
+  width: 300px;
+  height: 400px;
+  perspective: 1200px; /* 3D perspective for flip/tilt */
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ######################## Card Inner for Flip ######################## */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border-radius: 12px;
+}
+
+/* Flip state */
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ######################## Front and Back Sides ######################## */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden; /* hides the other side */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Front side */
+.card-front {
+  background: #fff;
+}
+
+/* Back side */
+.card-back {
+  background: #f1f1f1;
+  transform: rotateY(180deg);
+}
+
+/* ######################## Profile Image ######################## */
+.profile-img {
+  width: 100%;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  transform: scaleX(-1); /* original horizontal flip */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ######################## Text ######################## */
+h1, h2, p {
+  margin: 5px 0;
+  text-align: center;
+  color: #333; /* good contrast */
+}
+
+/* ######################## Buttons ######################## */
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #0056b3;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Focus outlines for accessibility */
+button:focus, .profile-card:focus {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+/* ######################## Screen Reader Only Text ######################## */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
